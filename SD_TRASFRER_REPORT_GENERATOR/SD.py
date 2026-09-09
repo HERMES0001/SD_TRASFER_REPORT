@@ -71,7 +71,7 @@ if transfer_file and issue_file:
         df_transfer['DISTINCTIVE FROM'] = pd.to_numeric(df_transfer['DISTINCTIVE FROM'], errors='coerce')
         df_transfer['DISTINCTIVE UPTO'] = pd.to_numeric(df_transfer['DISTINCTIVE UPTO'], errors='coerce')
         df_transfer['TRANSFERRED AMOUNT'] = pd.to_numeric(df_transfer['TRANSFERRED AMOUNT'], errors='coerce')
-        df_transfer['TRANSFER EFFECTIVE DATE'] = pd.to_datetime(df_transfer['TRANSFER EFFECTIVE DATE'], errors='coerce').dt.date
+        df_transfer['TRANSFER EFFECTIVE DATE'] = pd.to_datetime(df_transfer['TRANSFER EFFECTIVE DATE'], errors='coerce').dt.strftime('%d/%m/%Y')
 
         # ----- Load Issue Report -----
         usecols_issue = ['Certificate Number', 'Address']
